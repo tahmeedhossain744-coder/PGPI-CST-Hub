@@ -1,0 +1,1897 @@
+<!DOCTYPE html>
+<html lang="bn">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CST Department Portal | Pabna Polytechnic Institute</title>
+    <style>
+        :root {
+            --bg: #080a0f;
+            --surface: #111622;
+            --surface-2: #192030;
+            --text: #f1f5f9;
+            --muted: #94a3b8;
+            --accent: #00d2ff;
+            --gold: #f59e0b;
+            --danger: #ef4444;
+            --success: #10b981;
+            --border: #232c3d;
+            --base-font: 16px;
+        }
+
+        body.light-mode {
+            --bg: #f4f6f9;
+            --surface: #ffffff;
+            --surface-2: #e9eef5;
+            --text: #0f172a;
+            --muted: #475569;
+            --border: #cbd5e1;
+        }
+
+        html {
+            font-size: var(--base-font);
+            scroll-behavior: smooth;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            transition: 0.25s ease;
+        }
+
+        /* Maintenance Overlay */
+        #maintenance-screen {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: var(--bg);
+            z-index: 999;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        /* Navbar */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.85rem 4%;
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 11px;
+        }
+
+        .nav-links a {
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 0.86rem;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 7px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            border-radius: 6px;
+            padding: 7px 12px;
+            font-weight: 600;
+            font-size: 0.84rem;
+            transition: 0.2s;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text);
+        }
+
+        .btn-accent {
+            background: var(--accent);
+            color: #080a0f;
+        }
+
+        .btn-gold {
+            background: var(--gold);
+            color: #080a0f;
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: #080a0f;
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: #fff;
+            padding: 4px 9px;
+            font-size: 0.78rem;
+        }
+
+        /* Hero & Global Search */
+        .hero {
+            text-align: center;
+            padding: 3rem 5% 2.2rem;
+            background: radial-gradient(circle at top, rgba(0, 210, 255, 0.1), transparent 65%);
+        }
+
+        .badge {
+            background: rgba(0, 210, 255, 0.14);
+            color: var(--accent);
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        .hero h1 {
+            font-size: 2.1rem;
+            margin: 0.8rem 0;
+        }
+
+        .hero h1 span {
+            color: var(--gold);
+        }
+
+        .hero p {
+            color: var(--muted);
+            max-width: 640px;
+            margin: 0 auto 1.2rem;
+        }
+
+        .search-bar-wrap {
+            max-width: 520px;
+            margin: 1rem auto;
+        }
+
+        .search-bar-wrap input {
+            border-radius: 25px;
+            padding: 11px 18px;
+            border: 1px solid var(--accent);
+            background: var(--surface);
+            font-size: 0.95rem;
+        }
+
+        .social-bar {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+        }
+
+        .social-btn {
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.86rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .fb-btn {
+            background: #1877f2;
+            color: #fff;
+        }
+
+        .wa-btn {
+            background: #25d366;
+            color: #080a0f;
+        }
+
+        /* Container & Sections */
+        .container {
+            max-width: 1180px;
+            margin: 2rem auto;
+            padding: 0 5%;
+        }
+
+        section {
+            margin-bottom: 3.5rem;
+        }
+
+        h2 {
+            font-size: 1.35rem;
+            margin-bottom: 1rem;
+            border-left: 4px solid var(--accent);
+            padding-left: 10px;
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+            gap: 1.1rem;
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 1.2rem;
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .card:hover {
+            border-color: var(--accent);
+        }
+
+        .tag {
+            font-size: 0.72rem;
+            background: rgba(0, 210, 255, 0.15);
+            color: var(--accent);
+            padding: 3px 9px;
+            border-radius: 4px;
+            font-weight: 700;
+            display: inline-block;
+        }
+
+        .tag.gold {
+            background: rgba(245, 158, 11, 0.15);
+            color: var(--gold);
+        }
+
+        .tag.green {
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--success);
+        }
+
+        select,
+        input,
+        textarea {
+            background: var(--surface-2);
+            color: var(--text);
+            border: 1px solid var(--border);
+            padding: 9px 12px;
+            border-radius: 6px;
+            width: 100%;
+            font-size: 0.9rem;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 1rem;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+            background: var(--surface);
+            border-radius: 10px;
+            border: 1px solid var(--border);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        th,
+        td {
+            padding: 11px 14px;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.9rem;
+        }
+
+        th {
+            color: var(--accent);
+            background: var(--surface-2);
+        }
+
+        .media-thumb {
+            width: 100%;
+            max-height: 180px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-top: 6px;
+        }
+
+        /* Admin Panel */
+        #admin-panel {
+            display: none;
+            background: var(--surface);
+            border: 2px solid var(--gold);
+            border-radius: 14px;
+            padding: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 0.8rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .stat-box {
+            background: var(--surface-2);
+            padding: 0.9rem;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            text-align: center;
+        }
+
+        .stat-box h3 {
+            font-size: 1.5rem;
+            color: var(--accent);
+        }
+
+        .stat-box p {
+            font-size: 0.8rem;
+            color: var(--muted);
+        }
+
+        .admin-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.1rem;
+            margin-bottom: 1.8rem;
+        }
+
+        .form-box {
+            background: var(--surface-2);
+            padding: 1.1rem;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .form-box h3 {
+            font-size: 0.98rem;
+            color: var(--gold);
+        }
+
+        /* CGPA & Quiz Box */
+        .tool-box {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.3rem;
+        }
+
+        .quiz-opt {
+            display: block;
+            width: 100%;
+            text-align: left;
+            margin-top: 8px;
+            background: var(--surface-2);
+            color: var(--text);
+            border: 1px solid var(--border);
+            padding: 9px 12px;
+        }
+
+        .quiz-opt:hover {
+            border-color: var(--accent);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.82);
+            z-index: 200;
+            justify-content: center;
+            align-items: center;
+            padding: 1rem;
+        }
+
+        .modal-content {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 1.6rem;
+            border-radius: 12px;
+            width: 100%;
+            max-width: 480px;
+            position: relative;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .close-btn {
+            position: absolute;
+            right: 15px;
+            top: 10px;
+            font-size: 1.4rem;
+            cursor: pointer;
+            color: var(--muted);
+        }
+
+        .tab-btns {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .tab-btns button {
+            flex: 1;
+        }
+
+        .setting-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .setting-row:last-child {
+            border-bottom: none;
+        }
+
+        .color-dots {
+            display: flex;
+            gap: 8px;
+        }
+
+        .dot {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 2px solid #fff;
+        }
+
+        .today-box {
+            background: linear-gradient(135deg, rgba(0, 210, 255, 0.12), rgba(245, 158, 11, 0.12));
+            border: 1px solid var(--accent);
+            padding: 1rem 1.3rem;
+            border-radius: 10px;
+            margin-bottom: 1.2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--muted);
+            font-size: 0.85rem;
+            border-top: 1px solid var(--border);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Maintenance Mode Screen -->
+    <div id="maintenance-screen">
+        <h1 style="font-size:2.3rem; color:var(--gold); margin-bottom:10px;">🚧 ওয়েবসাইট মেইনটেন্যান্স চলছে</h1>
+        <p style="color:var(--muted); max-width:480px; margin-bottom:20px;">বর্তমানে অ্যাডমিন প্যানেল থেকে ওয়েবসাইটের
+            আপডেট কাজ চলছে। কিছুক্ষণ পর আবার চেষ্টা করো।</p>
+        <button class="btn-gold" onclick="openAuthModal()">🔐 Admin Login</button>
+    </div>
+
+    <!-- Navbar -->
+    <header class="navbar">
+        <div class="logo">CST<span>Portal</span></div>
+        <nav class="nav-links">
+            <a href="#notices">নোটিশ</a>
+            <a href="#routine">রুটিন</a>
+            <a href="#faculty">শিক্ষকমণ্ডলী</a>
+            <a href="#programming">Programming</a>
+            <a href="#office">MS Office</a>
+            <a href="#books">বই</a>
+            <a href="#software">সফটওয়্যার</a>
+            <a href="#projects">প্রজেক্টস</a>
+            <a href="#tools">CGPA ও কুইজ</a>
+            <a href="#gallery">গ্যালারি</a>
+            <a href="#contacts">যোগাযোগ</a>
+        </nav>
+        <div class="nav-actions">
+            <span id="user-badge" style="font-size: 0.82rem; color: var(--gold); font-weight: 700;"></span>
+            <button class="btn-outline" onclick="openSettingsModal()">⚙️ Settings</button>
+            <button id="auth-btn" class="btn-accent" onclick="openAuthModal()">Login / Register</button>
+            <button id="logout-btn" class="btn-danger" style="display:none;" onclick="logout()">Logout</button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <span class="badge">Computer Science & Technology (CST) • BTEB</span>
+        <h1 id="hero-title">পাবনা পলিটেকনিক ইনস্টিটিউট — <span>CST হাব</span></h1>
+        <p id="hero-subtitle">প্রোগ্রামিং ল্যাঙ্গুয়েজ, অফিস অ্যাপ্লিকেশন, সেমিস্টার বই, ল্যাব সফটওয়্যার, CGPA
+            ক্যালকুলেটর ও স্টুডেন্ট পোর্টাল।</p>
+
+        <!-- Global Search -->
+        <div class="search-bar-wrap">
+            <input type="text" id="global-search" placeholder="🔍 নোটিশ, বই, প্রোগ্রামিং নোট বা রুটিন খুঁজো..."
+                oninput="handleGlobalSearch(this.value)" />
+        </div>
+
+        <div class="social-bar" id="social-links-container"></div>
+    </section>
+
+    <div class="container">
+
+        <!-- ================= ADMIN CONTROL DASHBOARD ================= -->
+        <section id="admin-panel">
+            <div class="section-header">
+                <h2 style="color: var(--gold); border-color: var(--gold);">🛡️ Admin Control Dashboard</h2>
+                <span class="tag gold">Full Control Active</span>
+            </div>
+
+            <div class="stats-row">
+                <div class="stat-box">
+                    <h3 id="stat-users">0</h3>
+                    <p>মোট ইউজার</p>
+                </div>
+                <div class="stat-box">
+                    <h3 id="stat-logins">0</h3>
+                    <p>মোট লগইন</p>
+                </div>
+                <div class="stat-box">
+                    <h3 id="stat-routine">0</h3>
+                    <p>ক্লাস রুটিন</p>
+                </div>
+                <div class="stat-box">
+                    <h3 id="stat-projects">0</h3>
+                    <p>স্টুডেন্ট প্রজেক্ট</p>
+                </div>
+                <div class="stat-box">
+                    <h3 id="stat-complaints">0</h3>
+                    <p>অভিযোগ বক্স</p>
+                </div>
+            </div>
+
+            <div class="admin-grid">
+                <!-- ১. রুটিন -->
+                <div class="form-box">
+                    <h3>📅 ১. রুটিন ও ক্লাস সময়কাল</h3>
+                    <select id="r-day">
+                        <option value="রবিবার">রবিবার</option>
+                        <option value="সোমবার">সোমবার</option>
+                        <option value="মঙ্গলবার">মঙ্গলবার</option>
+                        <option value="বুধবার">বুধবার</option>
+                        <option value="বৃহস্পতিবার">বৃহস্পতিবার</option>
+                    </select>
+                    <input type="text" id="r-time" placeholder="সময় (যেমন: ০৮:০০ - ০৯:৩০)" />
+                    <input type="number" id="r-duration" placeholder="ক্লাস কত মিনিট? (যেমন: 90)" />
+                    <input type="text" id="r-sub" placeholder="বিষয় (যেমন: C Programming)" />
+                    <input type="text" id="r-room" placeholder="রুম/ল্যাব (যেমন: Software Lab-1)" />
+                    <button class="btn-accent" onclick="addRoutine()">রুটিন সেভ করো</button>
+                </div>
+
+                <!-- ২. নোটিশ -->
+                <div class="form-box">
+                    <h3>📢 ২. নতুন নোটিশ প্রকাশ</h3>
+                    <input type="text" id="n-title" placeholder="নোটিশের শিরোনাম" />
+                    <textarea id="n-desc" rows="4" placeholder="বিস্তারিত লিখো..."></textarea>
+                    <button class="btn-gold" onclick="addNotice()">নোটিশ পাবলিশ করো</button>
+                </div>
+
+                <!-- ৩. শিক্ষকমণ্ডলী যোগ -->
+                <div class="form-box">
+                    <h3>👨‍🏫 ৩. শিক্ষক / ইনস্ট্রাক্টর যোগ</h3>
+                    <input type="text" id="fac-name" placeholder="শিক্ষকের নাম" />
+                    <input type="text" id="fac-role" placeholder="পদবি (যেমন: Chief Instructor / Instructor)" />
+                    <input type="text" id="fac-spec" placeholder="স্পেশালাইজেশন (যেমন: Programming & Networking)" />
+                    <input type="text" id="fac-phone" placeholder="মোবাইল নম্বর" />
+                    <button class="btn-success" onclick="addFaculty()">শিক্ষক যুক্ত করো</button>
+                </div>
+
+                <!-- ৪. Programming & Office -->
+                <div class="form-box">
+                    <h3>💻 ৪. Programming / MS Office ফাইল</h3>
+                    <select id="res-cat">
+                        <option value="programming">Programming Language</option>
+                        <option value="office">MS Office (Word/Excel/PPT)</option>
+                    </select>
+                    <input type="text" id="res-sub" placeholder="টপিক (যেমন: Python, C, MS Excel)" />
+                    <input type="text" id="res-title" placeholder="ফাইল বা নোটের নাম" />
+                    <input type="file" id="res-file" />
+                    <input type="url" id="res-url" placeholder="অথবা ডাউনলোড লিংক (https://...)" />
+                    <button class="btn-accent" onclick="addResource()">ফাইল যুক্ত করো</button>
+                </div>
+
+                <!-- ৫. সেমিস্টার বই -->
+                <div class="form-box">
+                    <h3>📚 ৫. সেমিস্টার বই আপলোড</h3>
+                    <select id="book-sem">
+                        <option value="১ম সেমিস্টার">১ম সেমিস্টার</option>
+                        <option value="২য় সেমিস্টার">২য় সেমিস্টার</option>
+                        <option value="৩য় সেমিস্টার">৩য় সেমিস্টার</option>
+                        <option value="৪র্থ সেমিস্টার">৪র্থ সেমিস্টার</option>
+                        <option value="৫ম সেমিস্টার">৫ম সেমিস্টার</option>
+                        <option value="৬ষ্ঠ সেমিস্টার">৬ষ্ঠ সেমিস্টার</option>
+                        <option value="৭ম সেমিস্টার">৭ম সেমিস্টার</option>
+                    </select>
+                    <input type="text" id="book-name" placeholder="বইয়ের নাম ও কোড" />
+                    <input type="file" id="book-file" />
+                    <input type="url" id="book-url" placeholder="অথবা PDF লিংক (https://...)" />
+                    <button class="btn-gold" onclick="addBook()">বই যুক্ত করো</button>
+                </div>
+
+                <!-- ৬. ল্যাব সফটওয়্যার ও প্রজেক্ট যোগ -->
+                <div class="form-box">
+                    <h3>🖥️ ৬. ল্যাব সফটওয়্যার / প্রজেক্ট যোগ</h3>
+                    <select id="sp-type">
+                        <option value="software">Lab Software / Tool</option>
+                        <option value="project">Student Project Showcase</option>
+                    </select>
+                    <input type="text" id="sp-title" placeholder="সফটওয়্যার বা প্রজেক্টের নাম" />
+                    <input type="text" id="sp-author"
+                        placeholder="ক্যাটাগরি বা নির্মাতার নাম (যেমন: Tahmeed - 1st Sem)" />
+                    <input type="url" id="sp-link" placeholder="ডাউনলোড বা GitHub/Live লিংক" />
+                    <button class="btn-success" onclick="addSoftwareOrProject()">যুক্ত করো</button>
+                </div>
+
+                <!-- ৭. ফটো ও ভিডিও -->
+                <div class="form-box">
+                    <h3>🖼️ ৭. ফটো / ভিডিও আপলোড</h3>
+                    <select id="media-type">
+                        <option value="photo">Photo (ছবি)</option>
+                        <option value="video">Video (ভিডিও)</option>
+                    </select>
+                    <input type="text" id="media-title" placeholder="ক্যাপশন বা শিরোনাম" />
+                    <input type="file" id="media-file" accept="image/*,video/*" />
+                    <input type="url" id="media-url" placeholder="অথবা ফটো/ভিডিও লিংক" />
+                    <button class="btn-accent" onclick="addMedia()">গ্যালারিতে আপলোড</button>
+                </div>
+
+                <!-- ৮. কন্টাক্ট ও সোশ্যাল লিংক -->
+                <div class="form-box">
+                    <h3>📞 ৮. Head Sir, CR ও গ্রুপ লিংক</h3>
+                    <input type="text" id="cfg-head-name" placeholder="Department Head স্যারের নাম" />
+                    <input type="text" id="cfg-head-phone" placeholder="Head স্যারের মোবাইল নম্বর" />
+                    <input type="text" id="cfg-cr-name" placeholder="Class CR এর নাম" />
+                    <input type="text" id="cfg-cr-phone" placeholder="Class CR এর মোবাইল নম্বর" />
+                    <input type="url" id="cfg-fb" placeholder="Facebook Group লিংক" />
+                    <input type="url" id="cfg-wa" placeholder="WhatsApp Group লিংক" />
+                    <button class="btn-gold" onclick="saveContactsAndLinks()">তথ্য আপডেট করো</button>
+                </div>
+            </div>
+
+            <!-- ইউজার তালিকা -->
+            <h3 style="margin-bottom:8px;">👥 রেজিস্টার্ড স্টুডেন্ট তালিকা</h3>
+            <div class="table-wrapper" style="margin-bottom: 1.5rem;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>নাম</th>
+                            <th>Gmail</th>
+                            <th>ফোন নাম্বার</th>
+                            <th>পাসওয়ার্ড</th>
+                            <th>সর্বশেষ লগইন</th>
+                            <th>অ্যাকশন</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-users-table"></tbody>
+                </table>
+            </div>
+
+            <!-- অভিযোগ বক্স -->
+            <h3 style="margin-bottom:8px;">📩 স্টুডেন্টদের অভিযোগ ও মতামত</h3>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>তারিখ</th>
+                            <th>প্রেরক</th>
+                            <th>অভিযোগ / মতামত</th>
+                            <th>অ্যাকশন</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-complaints-table"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ১. নোটিশ বোর্ড -->
+        <section id="notices">
+            <h2>📢 লেটেস্ট নোটিশ বোর্ড</h2>
+            <div class="card-grid" id="notice-list"></div>
+        </section>
+
+        <!-- ২. ক্লাস রুটিন ও ডিউরেশন -->
+        <section id="routine">
+            <div class="section-header">
+                <h2>📅 ক্লাস রুটিন ও ক্লাসের সময়কাল</h2>
+                <select id="day-filter" style="width: auto;" onchange="renderRoutine()">
+                    <option value="all">সব দিন দেখো</option>
+                    <option value="রবিবার">রবিবার</option>
+                    <option value="সোমবার">সোমবার</option>
+                    <option value="মঙ্গলবার">মঙ্গলবার</option>
+                    <option value="বুধবার">বুধবার</option>
+                    <option value="বৃহস্পতিবার">বৃহস্পতিবার</option>
+                </select>
+            </div>
+
+            <div class="today-box">
+                <div>
+                    <strong id="selected-day-label">সপ্তাহের মোট ক্লাস সময়কাল:</strong>
+                    <p style="font-size:0.85rem; color:var(--muted);">বার সিলেক্ট করলে ঐ দিন মোট কত ঘণ্টা/মিনিট ক্লাস
+                        চলবে তা দেখাবে।</p>
+                </div>
+                <div style="font-size: 1.2rem; font-weight: 800; color: var(--gold);" id="total-duration-display">০
+                    ঘণ্টা ০ মিনিট</div>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>বার</th>
+                            <th>সময়</th>
+                            <th>ক্লাস কতক্ষণ</th>
+                            <th>বিষয়</th>
+                            <th>রুম/ল্যাব</th>
+                            <th id="admin-routine-th" style="display:none;">অ্যাকশন</th>
+                        </tr>
+                    </thead>
+                    <tbody id="routine-body"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ৩. Honorable Faculty & Instructors -->
+        <section id="faculty">
+            <h2>👨‍🏫 CST ডিপার্টমেন্ট শিক্ষকমণ্ডলী (Faculty)</h2>
+            <div class="card-grid" id="faculty-list"></div>
+        </section>
+
+        <!-- ৪. All Programming Languages -->
+        <section id="programming">
+            <div class="section-header">
+                <h2>💻 All Programming Languages</h2>
+                <select id="prog-filter" style="width:auto;" onchange="renderResources()">
+                    <option value="all">সব ল্যাঙ্গুয়েজ (C, C++, Python, Java, JS, PHP...)</option>
+                    <option value="C">C Programming</option>
+                    <option value="C++">C++</option>
+                    <option value="Python">Python</option>
+                    <option value="Java">Java</option>
+                    <option value="JavaScript">JavaScript / Web</option>
+                </select>
+            </div>
+            <div class="card-grid" id="programming-list"></div>
+        </section>
+
+        <!-- ৫. MS Office -->
+        <section id="office">
+            <h2>📊 MS Office Suite (Word, Excel, PowerPoint, Access)</h2>
+            <div class="card-grid" id="office-list"></div>
+        </section>
+
+        <!-- ৬. সেমিস্টার বই -->
+        <section id="books">
+            <div class="section-header">
+                <h2>📚 সেমিস্টারের সকল বই</h2>
+                <select id="sem-filter" style="width:auto;" onchange="renderBooks()">
+                    <option value="all">সকল সেমিস্টার</option>
+                    <option value="১ম সেমিস্টার">১ম সেমিস্টার</option>
+                    <option value="২য় সেমিস্টার">২য় সেমিস্টার</option>
+                    <option value="৩য় সেমিস্টার">৩য় সেমিস্টার</option>
+                    <option value="৪র্থ সেমিস্টার">৪র্থ সেমিস্টার</option>
+                    <option value="৫ম সেমিস্টার">৫ম সেমিস্টার</option>
+                    <option value="৬ষ্ঠ সেমিস্টার">৬ষ্ঠ সেমিস্টার</option>
+                    <option value="৭ম সেমিস্টার">৭ম সেমিস্টার</option>
+                </select>
+            </div>
+            <div class="card-grid" id="books-list"></div>
+        </section>
+
+        <!-- ৭. Essential Lab Software & Tools -->
+        <section id="software">
+            <h2>🖥️ ল্যাব ও প্র্যাকটিক্যাল সফটওয়্যার হাব</h2>
+            <div class="card-grid" id="software-list"></div>
+        </section>
+
+        <!-- ৮. Student Projects Showcase -->
+        <section id="projects">
+            <h2>🚀 স্টুডেন্ট প্রজেক্ট ও ইনোভেশন গ্যালারি</h2>
+            <div class="card-grid" id="projects-list"></div>
+        </section>
+
+        <!-- ৯. BTEB CGPA Calculator & Live Programming Quiz -->
+        <section id="tools">
+            <h2>🧮 BTEB CGPA ক্যালকুলেটর ও প্রোগ্রামিং কুইজ</h2>
+            <div class="admin-grid">
+                <!-- CGPA Calculator -->
+                <div class="tool-box">
+                    <h3 style="color:var(--accent); margin-bottom:10px;">📊 BTEB GPA / CGPA ক্যালকুলেটর (৪.০০ স্কেল)
+                    </h3>
+                    <p style="font-size:0.85rem; color:var(--muted); margin-bottom:10px;">তোমার প্রাপ্ত নম্বর (১০০-এর
+                        মধ্যে) বা জিপিএ দিয়ে ফলাফল হিসাব করো:</p>
+                    <div style="display:flex; flex-direction:column; gap:8px;">
+                        <input type="number" id="m-sub1" placeholder="Subject 1 নম্বর (যেমন: 82)" />
+                        <input type="number" id="m-sub2" placeholder="Subject 2 নম্বর (যেমন: 76)" />
+                        <input type="number" id="m-sub3" placeholder="Subject 3 নম্বর (যেমন: 88)" />
+                        <input type="number" id="m-sub4" placeholder="Subject 4 নম্বর (যেমন: 71)" />
+                        <button class="btn-accent" onclick="calculateBTEBGPA()">GPA হিসাব করো</button>
+                    </div>
+                    <div id="gpa-result" style="margin-top:12px; font-weight:700; color:var(--gold);"></div>
+                </div>
+
+                <!-- Programming Quiz -->
+                <div class="tool-box">
+                    <h3 style="color:var(--success); margin-bottom:10px;">🧠 CST কুইজ চ্যালেঞ্জ</h3>
+                    <p id="quiz-question" style="font-weight:600; margin-bottom:8px;"></p>
+                    <div id="quiz-options"></div>
+                    <p id="quiz-feedback" style="margin-top:10px; font-weight:700;"></p>
+                    <button class="btn-outline" style="margin-top:10px;" onclick="nextQuiz()">পরবর্তী প্রশ্ন →</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ১০. ফটো ও ভিডিও -->
+        <section id="gallery">
+            <h2>🖼️ ডিপার্টমেন্ট ফটো ও ভিডিও গ্যালারি</h2>
+            <div class="card-grid" id="media-list"></div>
+        </section>
+
+        <!-- ১১. যোগাযোগ ও অভিযোগ বক্স -->
+        <section id="contacts">
+            <h2>📞 জরুরি যোগাযোগ ও অভিযোগ বক্স</h2>
+            <div class="admin-grid">
+                <div class="card" id="contact-info-card"></div>
+                <div class="form-box" style="background: var(--surface);">
+                    <h3 style="color: var(--accent);">📮 অভিযোগ ও পরামর্শ বক্স</h3>
+                    <input type="text" id="comp-sender" placeholder="তোমার নাম (ঐচ্ছিক)" />
+                    <textarea id="comp-text" rows="3" placeholder="তোমার অভিযোগ বা পরামর্শ লিখো..."></textarea>
+                    <button class="btn-accent" onclick="submitComplaint()">অভিযোগ জমা দাও</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ================= AUTH MODAL ================= -->
+    <div class="modal" id="auth-modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeAuthModal()">&times;</span>
+            <div class="tab-btns">
+                <button id="tab-u-login" class="btn-accent" onclick="switchAuthTab('u-login')">User Login</button>
+                <button id="tab-u-reg" class="btn-outline" onclick="switchAuthTab('u-reg')">Register</button>
+                <button id="tab-a-login" class="btn-outline" onclick="switchAuthTab('a-login')">Admin</button>
+            </div>
+
+            <div id="box-u-login" style="display:flex; flex-direction:column; gap:10px;">
+                <h3>🎓 স্টুডেন্ট লগইন</h3>
+                <input type="email" id="ul-gmail" placeholder="তোমার Gmail দাও" />
+                <input type="tel" id="ul-phone" placeholder="তোমার মোবাইল নাম্বার দাও" />
+                <input type="password" id="ul-pass" placeholder="তোমার পাসওয়ার্ড দাও" />
+                <button class="btn-accent" onclick="userLogin()">লগইন করো</button>
+            </div>
+
+            <div id="box-u-reg" style="display:none; flex-direction:column; gap:10px;">
+                <h3>📝 নতুন স্টুডেন্ট অ্যাকাউন্ট</h3>
+                <input type="text" id="ur-name" placeholder="তোমার পুরো নাম" />
+                <input type="email" id="ur-gmail" placeholder="তোমার Gmail দাও" />
+                <input type="tel" id="ur-phone" placeholder="মোবাইল নাম্বার দাও" />
+                <input type="password" id="ur-pass" placeholder="নিজের পছন্দের পাসওয়ার্ড দাও" />
+                <button class="btn-success" onclick="userRegister()">রেজিস্ট্রেশন সম্পন্ন করো</button>
+            </div>
+
+            <div id="box-a-login" style="display:none; flex-direction:column; gap:10px;">
+                <h3 style="color:var(--gold);">🔐 অ্যাডমিন লগইন (শুধু Gmail)</h3>
+                <p style="font-size:0.82rem; color:var(--muted);">অনুমোদিত অ্যাডমিন Gmail দিয়ে প্রবেশ করো (যেমন:
+                    admin@cst.com)</p>
+                <input type="email" id="al-gmail" placeholder="Admin Gmail লিখো..." />
+                <button class="btn-gold" onclick="adminLogin()">Admin প্যানেলে ঢুকো</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= ADVANCED SETTINGS MODAL ================= -->
+    <div class="modal" id="settings-modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeSettingsModal()">&times;</span>
+            <h3 style="margin-bottom: 1rem;">⚙️ ওয়েবসাইট ও অ্যাকাউন্ট Settings</h3>
+
+            <div class="tab-btns">
+                <button id="stab-general" class="btn-accent" onclick="switchSettingsTab('general')">🎨 General</button>
+                <button id="stab-profile" class="btn-outline" onclick="switchSettingsTab('profile')">👤 Profile</button>
+                <button id="stab-system" class="btn-outline" onclick="switchSettingsTab('system')">🛡️ Admin
+                    System</button>
+            </div>
+
+            <!-- Tab 1: General -->
+            <div id="sbox-general" class="form-box">
+                <div class="setting-row">
+                    <span>🌓 থিম মোড (Dark / Light)</span>
+                    <button id="theme-toggle-btn" class="btn-outline" onclick="toggleTheme()">☀️ Light</button>
+                </div>
+
+                <div class="setting-row">
+                    <span>🎨 অ্যাকসেন্ট কালার</span>
+                    <div class="color-dots">
+                        <div class="dot" style="background:#00d2ff;" onclick="setAccentColor('#00d2ff')"
+                            title="Cyber Blue"></div>
+                        <div class="dot" style="background:#f59e0b;" onclick="setAccentColor('#f59e0b')"
+                            title="Racing Gold"></div>
+                        <div class="dot" style="background:#10b981;" onclick="setAccentColor('#10b981')"
+                            title="Emerald Green"></div>
+                        <div class="dot" style="background:#a855f7;" onclick="setAccentColor('#a855f7')"
+                            title="Neon Purple"></div>
+                    </div>
+                </div>
+
+                <div class="setting-row">
+                    <span>🔠 ফন্ট সাইজ</span>
+                    <select id="font-size-select" style="width:auto;" onchange="setFontSize(this.value)">
+                        <option value="14px">ছোট (Small)</option>
+                        <option value="16px" selected>মাঝারি (Normal)</option>
+                        <option value="18px">বড় (Large)</option>
+                    </select>
+                </div>
+
+                <div class="setting-row">
+                    <span>🔔 নোটিশ অ্যালার্ট সাউন্ড</span>
+                    <button id="notif-toggle-btn" class="btn-success" onclick="toggleNotificationSound()">ON</button>
+                </div>
+            </div>
+
+            <!-- Tab 2: Profile -->
+            <div id="sbox-profile" class="form-box" style="display:none;">
+                <div id="profile-guest-msg" style="color:var(--muted); font-size:0.9rem;">
+                    প্রোফাইল ও পাসওয়ার্ড পরিবর্তন করতে আগে <strong>User Login</strong> করো।
+                </div>
+                <div id="profile-edit-fields" style="display:none; flex-direction:column; gap:9px;">
+                    <label style="font-size:0.85rem; color:var(--accent);">👤 নাম ও মোবাইল নাম্বার আপডেট</label>
+                    <input type="text" id="edit-u-name" placeholder="নতুন নাম" />
+                    <input type="tel" id="edit-u-phone" placeholder="নতুন মোবাইল নাম্বার" />
+                    <button class="btn-accent" onclick="updateUserProfile()">প্রোফাইল সেভ করো</button>
+
+                    <hr style="border-color:var(--border); margin:6px 0;" />
+                    <label style="font-size:0.85rem; color:var(--gold);">🔑 পাসওয়ার্ড পরিবর্তন</label>
+                    <input type="password" id="old-pass" placeholder="বর্তমান পাসওয়ার্ড" />
+                    <input type="password" id="new-pass" placeholder="নতুন পাসওয়ার্ড" />
+                    <button class="btn-gold" onclick="changeUserPassword()">পাসওয়ার্ড আপডেট করো</button>
+
+                    <hr style="border-color:var(--border); margin:6px 0;" />
+                    <button class="btn-danger" onclick="deleteOwnAccount()">🗑️ আমার অ্যাকাউন্ট ডিলিট করো</button>
+                </div>
+            </div>
+
+            <!-- Tab 3: Admin System -->
+            <div id="sbox-system" class="form-box" style="display:none;">
+                <div id="system-guest-msg" style="color:var(--muted); font-size:0.9rem;">
+                    এই সেটিংসগুলো শুধুমাত্র <strong>Admin</strong>-এর জন্য সংরক্ষিত।
+                </div>
+                <div id="system-admin-fields" style="display:none; flex-direction:column; gap:10px;">
+                    <label style="font-size:0.85rem; color:var(--gold);">🌐 ওয়েবসাইটের শিরোনাম ও ব্যানার
+                        পরিবর্তন</label>
+                    <input type="text" id="sys-site-title" placeholder="ওয়েবসাইটের মূল শিরোনাম" />
+                    <input type="text" id="sys-site-sub" placeholder="সাব-টাইটেল / বর্ণনা" />
+                    <button class="btn-accent" onclick="saveSiteIdentity()">টাইটেল সেভ করো</button>
+
+                    <div class="setting-row">
+                        <span>📝 নতুন স্টুডেন্ট রেজিস্ট্রেশন</span>
+                        <button id="reg-status-btn" class="btn-success" onclick="toggleRegistration()">চালু
+                            (Open)</button>
+                    </div>
+
+                    <div class="setting-row">
+                        <span>🚧 Maintenance Mode</span>
+                        <button id="maint-status-btn" class="btn-outline" onclick="toggleMaintenance()">বন্ধ
+                            (OFF)</button>
+                    </div>
+
+                    <label style="font-size:0.85rem; color:var(--accent);">🛡️ নতুন Admin Gmail যুক্ত করো</label>
+                    <div style="display:flex; gap:6px;">
+                        <input type="email" id="new-admin-gmail" placeholder="নতুন অ্যাডমিন Gmail" />
+                        <button class="btn-gold" onclick="addAdminGmail()">Add</button>
+                    </div>
+                    <p id="admin-gmail-list" style="font-size:0.78rem; color:var(--muted);"></p>
+
+                    <hr style="border-color:var(--border);" />
+                    <label style="font-size:0.85rem; color:var(--success);">💾 ডাটা ব্যাকআপ ও রিস্টোর</label>
+                    <div style="display:flex; gap:8px;">
+                        <button class="btn-success" style="flex:1;" onclick="exportBackup()">⬇️ ব্যাকআপ ডাউনলোড</button>
+                        <label class="btn-outline" style="flex:1; text-align:center; cursor:pointer; padding:7px;">
+                            ⬆️ রিস্টোর (.json)
+                            <input type="file" accept=".json" style="display:none;" onchange="importBackup(this)" />
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <footer>
+        <p>Department of Computer Science & Technology (CST) • Pabna Government Polytechnic Institute</p>
+    </footer>
+
+    <script>
+        // LocalStorage ডাটা ইনিশিয়ালাইজেশন
+        let adminGmails = JSON.parse(localStorage.getItem("cst_admin_gmails")) || ["admin@cst.com", "tahmeed@cst.com"];
+        let users = JSON.parse(localStorage.getItem("cst_users")) || [];
+        let currentSession = JSON.parse(localStorage.getItem("cst_session")) || null;
+
+        let siteConfig = JSON.parse(localStorage.getItem("cst_config")) || {
+            siteTitle: "পাবনা পলিটেকনিক ইনস্টিটিউট — CST হাব",
+            siteSub: "প্রোগ্রামিং ল্যাঙ্গুয়েজ, অফিস অ্যাপ্লিকেশন, সেমিস্টার বই, ল্যাব সফটওয়্যার, CGPA ক্যালকুলেটর ও স্টুডেন্ট পোর্টাল।",
+            headName: "ইঞ্জিনিয়ার মো. আব্দুর রহমান (Department Head, CST)",
+            headPhone: "01700-000000",
+            crName: "তাহমিদ হোসেন (Class CR, 1st Sem - Group B)",
+            crPhone: "01800-000000",
+            fbLink: "https://facebook.com",
+            waLink: "https://whatsapp.com",
+            regOpen: true,
+            maintenance: false,
+            notifSound: true,
+            accentColor: "#00d2ff",
+            fontSize: "16px"
+        };
+
+        let routineData = JSON.parse(localStorage.getItem("cst_routine")) || [
+            { day: "রবিবার", time: "০৮:০০ - ০৯:৩০", duration: 90, subject: "Computer Application", room: "Software Lab-1" },
+            { day: "রবিবার", time: "০৯:৩০ - ১১:০০", duration: 90, subject: "Mathematics-1", room: "Room 302" },
+            { day: "সোমবার", time: "০৮:০০ - ০৯:৩০", duration: 90, subject: "Physics-1", room: "Physics Lab" }
+        ];
+
+        let notices = JSON.parse(localStorage.getItem("cst_notices")) || [
+            { date: "০১ ডিসেম্বর ২০২৬", title: "C Programming ল্যাব টেস্ট", desc: "আগামী সপ্তাহে লুপ ও ফাংশনের ওপর ল্যাব টেস্ট নেওয়া হবে।" }
+        ];
+
+        let facultyList = JSON.parse(localStorage.getItem("cst_faculty")) || [
+            { name: "ইঞ্জিনিয়ার মো. আব্দুর রহমান", role: "Chief Instructor & Head (CST)", spec: "Software Engineering & DBMS", phone: "01700-000000" },
+            { name: "মো. কামরুল হাসান", role: "Instructor (CST)", spec: "C, Python & Web Technologies", phone: "01711-000000" },
+            { name: "ফারহানা আক্তার", role: "Junior Instructor (CST)", spec: "Computer Networking & Hardware", phone: "01811-000000" }
+        ];
+
+        let resources = JSON.parse(localStorage.getItem("cst_resources")) || [
+            { cat: "programming", sub: "C", title: "C Programming সম্পূর্ণ হ্যান্ডনোট ও কোড", fileData: "", fileName: "C_Notes.pdf", url: "https://drive.google.com" },
+            { cat: "programming", sub: "Python", title: "Python বেসিক থেকে অ্যাডভান্স গাইড", fileData: "", fileName: "Python_Guide.pdf", url: "https://drive.google.com" },
+            { cat: "office", sub: "MS Excel", title: "MS Excel Salary Sheet & Formula", fileData: "", fileName: "Excel_Lab.xlsx", url: "https://drive.google.com" },
+            { cat: "office", sub: "MS Word", title: "MS Word অফিসিয়াল ডকুমেন্ট ফরম্যাটিং", fileData: "", fileName: "Word_Guide.docx", url: "https://drive.google.com" }
+        ];
+
+        let books = JSON.parse(localStorage.getItem("cst_books")) || [
+            { sem: "১ম সেমিস্টার", name: "Computer Application (66611)", fileData: "", fileName: "66611_Book.pdf", url: "https://drive.google.com" },
+            { sem: "১ম সেমিস্টার", name: "Mathematics-1 (65911)", fileData: "", fileName: "Math1_Book.pdf", url: "https://drive.google.com" }
+        ];
+
+        let softwareProjects = JSON.parse(localStorage.getItem("cst_sp")) || [
+            { type: "software", title: "Visual Studio Code (VS Code)", author: "Code Editor (HTML, CSS, JS, Python)", link: "https://code.visualstudio.com/" },
+            { type: "software", title: "Code::Blocks IDE (with MinGW)", author: "C & C++ Compiler", link: "https://www.codeblocks.org/downloads/" },
+            { type: "project", title: "CST Department Web Portal", author: "Tahmeed Hossain (1st Sem - CST)", link: "https://github.com" },
+            { type: "project", title: "Arduino 4WD Obstacle Robot", author: "CST Robotics Team", link: "https://github.com" }
+        ];
+
+        let mediaList = JSON.parse(localStorage.getItem("cst_media")) || [
+            { type: "photo", title: "CST Software Lab প্র্যাকটিক্যাল ক্লাস", fileData: "", fileName: "lab.jpg", url: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=600" }
+        ];
+
+        let complaints = JSON.parse(localStorage.getItem("cst_complaints")) || [];
+
+        function saveAll() {
+            localStorage.setItem("cst_admin_gmails", JSON.stringify(adminGmails));
+            localStorage.setItem("cst_users", JSON.stringify(users));
+            localStorage.setItem("cst_session", JSON.stringify(currentSession));
+            localStorage.setItem("cst_config", JSON.stringify(siteConfig));
+            localStorage.setItem("cst_routine", JSON.stringify(routineData));
+            localStorage.setItem("cst_notices", JSON.stringify(notices));
+            localStorage.setItem("cst_faculty", JSON.stringify(facultyList));
+            localStorage.setItem("cst_resources", JSON.stringify(resources));
+            localStorage.setItem("cst_books", JSON.stringify(books));
+            localStorage.setItem("cst_sp", JSON.stringify(softwareProjects));
+            localStorage.setItem("cst_media", JSON.stringify(mediaList));
+            localStorage.setItem("cst_complaints", JSON.stringify(complaints));
+        }
+
+        function readFileAsBase64(fileInput, callback) {
+            const file = fileInput.files[0];
+            if (!file) return callback("", "");
+            const reader = new FileReader();
+            reader.onload = () => callback(reader.result, file.name);
+            reader.readAsDataURL(file);
+        }
+
+        // Global Search
+        function handleGlobalSearch(query) {
+            const q = query.trim().toLowerCase();
+            renderNotices(q);
+            renderRoutine(q);
+            renderResources(q);
+            renderBooks(q);
+        }
+
+        // Auth Modal Controls
+        function openAuthModal() { document.getElementById("auth-modal").style.display = "flex"; }
+        function closeAuthModal() { document.getElementById("auth-modal").style.display = "none"; }
+
+        function switchAuthTab(tab) {
+            ["u-login", "u-reg", "a-login"].forEach(t => {
+                document.getElementById("box-" + t).style.display = (t === tab) ? "flex" : "none";
+                document.getElementById("tab-" + t).className = (t === tab) ? "btn-accent" : "btn-outline";
+            });
+        }
+
+        // Settings Modal Controls
+        function openSettingsModal() {
+            document.getElementById("settings-modal").style.display = "flex";
+            switchSettingsTab("general");
+
+            const isUser = currentSession && currentSession.role === "user";
+            const isAdmin = currentSession && currentSession.role === "admin";
+
+            document.getElementById("profile-guest-msg").style.display = isUser ? "none" : "block";
+            document.getElementById("profile-edit-fields").style.display = isUser ? "flex" : "none";
+            if (isUser) {
+                document.getElementById("edit-u-name").value = currentSession.name;
+                document.getElementById("edit-u-phone").value = currentSession.phone;
+            }
+
+            document.getElementById("system-guest-msg").style.display = isAdmin ? "none" : "block";
+            document.getElementById("system-admin-fields").style.display = isAdmin ? "flex" : "none";
+            if (isAdmin) {
+                document.getElementById("sys-site-title").value = siteConfig.siteTitle;
+                document.getElementById("sys-site-sub").value = siteConfig.siteSub;
+                document.getElementById("admin-gmail-list").textContent = "অনুমোদিত অ্যাডমিন: " + adminGmails.join(", ");
+                document.getElementById("reg-status-btn").textContent = siteConfig.regOpen ? "চালু (Open)" : "বন্ধ (Closed)";
+                document.getElementById("reg-status-btn").className = siteConfig.regOpen ? "btn-success" : "btn-danger";
+                document.getElementById("maint-status-btn").textContent = siteConfig.maintenance ? "চালু (ON)" : "বন্ধ (OFF)";
+                document.getElementById("maint-status-btn").className = siteConfig.maintenance ? "btn-gold" : "btn-outline";
+            }
+        }
+
+        function closeSettingsModal() { document.getElementById("settings-modal").style.display = "none"; }
+
+        function switchSettingsTab(tab) {
+            ["general", "profile", "system"].forEach(t => {
+                document.getElementById("sbox-" + t).style.display = (t === tab) ? "flex" : "none";
+                document.getElementById("stab-" + t).className = (t === tab) ? "btn-accent" : "btn-outline";
+            });
+        }
+
+        function toggleTheme() {
+            document.body.classList.toggle("light-mode");
+            const isLight = document.body.classList.contains("light-mode");
+            document.getElementById("theme-toggle-btn").textContent = isLight ? "🌙 Dark" : "☀️ Light";
+        }
+
+        function setAccentColor(color) {
+            siteConfig.accentColor = color;
+            document.documentElement.style.setProperty("--accent", color);
+            saveAll();
+        }
+
+        function setFontSize(size) {
+            siteConfig.fontSize = size;
+            document.documentElement.style.setProperty("--base-font", size);
+            saveAll();
+        }
+
+        function toggleNotificationSound() {
+            siteConfig.notifSound = !siteConfig.notifSound;
+            const btn = document.getElementById("notif-toggle-btn");
+            btn.textContent = siteConfig.notifSound ? "ON" : "OFF";
+            btn.className = siteConfig.notifSound ? "btn-success" : "btn-outline";
+            saveAll();
+        }
+
+        // User Auth
+        function userRegister() {
+            if (!siteConfig.regOpen) return alert("বর্তমানে অ্যাডমিন নতুন রেজিস্ট্রেশন বন্ধ রেখেছেন।");
+            const name = document.getElementById("ur-name").value.trim();
+            const gmail = document.getElementById("ur-gmail").value.trim().toLowerCase();
+            const phone = document.getElementById("ur-phone").value.trim();
+            const pass = document.getElementById("ur-pass").value;
+
+            if (!name || !gmail || !phone || !pass) return alert("সবগুলো ঘর পূরণ করো!");
+            if (users.find(u => u.gmail === gmail || u.phone === phone)) {
+                return alert("এই Gmail বা মোবাইল নাম্বার দিয়ে আগেই অ্যাকাউন্ট খোলা আছে!");
+            }
+
+            const newUser = { name, gmail, phone, pass, lastLogin: new Date().toLocaleString("bn-BD"), loginCount: 1 };
+            users.push(newUser);
+            currentSession = { role: "user", name: newUser.name, gmail: newUser.gmail, phone: newUser.phone };
+            saveAll();
+            closeAuthModal();
+            updateUI();
+            alert("রেজিস্ট্রেশন সফল হয়েছে!");
+        }
+
+        function userLogin() {
+            const gmail = document.getElementById("ul-gmail").value.trim().toLowerCase();
+            const phone = document.getElementById("ul-phone").value.trim();
+            const pass = document.getElementById("ul-pass").value;
+
+            const user = users.find(u => u.gmail === gmail && u.phone === phone && u.pass === pass);
+            if (!user) return alert("Gmail, মোবাইল নাম্বার বা পাসওয়ার্ড ভুল হয়েছে!");
+
+            user.lastLogin = new Date().toLocaleString("bn-BD");
+            user.loginCount = (user.loginCount || 0) + 1;
+            currentSession = { role: "user", name: user.name, gmail: user.gmail, phone: user.phone };
+            saveAll();
+            closeAuthModal();
+            updateUI();
+        }
+
+        function updateUserProfile() {
+            if (!currentSession || currentSession.role !== "user") return;
+            const newName = document.getElementById("edit-u-name").value.trim();
+            const newPhone = document.getElementById("edit-u-phone").value.trim();
+            if (!newName || !newPhone) return alert("নাম ও মোবাইল নাম্বার খালি রাখা যাবে না!");
+
+            const user = users.find(u => u.gmail === currentSession.gmail);
+            if (user) {
+                user.name = newName;
+                user.phone = newPhone;
+                currentSession.name = newName;
+                currentSession.phone = newPhone;
+                saveAll();
+                updateUI();
+                alert("প্রোফাইল তথ্য আপডেট হয়েছে!");
+            }
+        }
+
+        function changeUserPassword() {
+            if (!currentSession || currentSession.role !== "user") return;
+            const oldPass = document.getElementById("old-pass").value;
+            const newPass = document.getElementById("new-pass").value;
+            if (!oldPass || !newPass) return alert("পুরাতন ও নতুন পাসওয়ার্ড দাও!");
+
+            const user = users.find(u => u.gmail === currentSession.gmail);
+            if (!user || user.pass !== oldPass) return alert("বর্তমান পাসওয়ার্ড মিলছে না!");
+
+            user.pass = newPass;
+            saveAll();
+            document.getElementById("old-pass").value = "";
+            document.getElementById("new-pass").value = "";
+            alert("পাসওয়ার্ড সফলভাবে পরিবর্তন হয়েছে!");
+        }
+
+        function deleteOwnAccount() {
+            if (!currentSession || currentSession.role !== "user") return;
+            if (!confirm("তুমি কি নিশ্চিতভাবে তোমার অ্যাকাউন্ট ডিলিট করতে চাও?")) return;
+            users = users.filter(u => u.gmail !== currentSession.gmail);
+            currentSession = null;
+            saveAll();
+            closeSettingsModal();
+            updateUI();
+        }
+
+        // Admin Auth & Settings
+        function adminLogin() {
+            const gmail = document.getElementById("al-gmail").value.trim().toLowerCase();
+            if (adminGmails.includes(gmail)) {
+                currentSession = { role: "admin", name: "Admin", gmail };
+                saveAll();
+                closeAuthModal();
+                updateUI();
+            } else {
+                alert("এই Gmail-টি অ্যাডমিন হিসেবে অনুমোদিত নয়!");
+            }
+        }
+
+        function saveSiteIdentity() {
+            const title = document.getElementById("sys-site-title").value.trim();
+            const sub = document.getElementById("sys-site-sub").value.trim();
+            if (title) siteConfig.siteTitle = title;
+            if (sub) siteConfig.siteSub = sub;
+            saveAll();
+            updateUI();
+            alert("ওয়েবসাইটের শিরোনাম আপডেট হয়েছে!");
+        }
+
+        function toggleRegistration() {
+            siteConfig.regOpen = !siteConfig.regOpen;
+            saveAll();
+            openSettingsModal();
+            switchSettingsTab("system");
+        }
+
+        function toggleMaintenance() {
+            siteConfig.maintenance = !siteConfig.maintenance;
+            saveAll();
+            openSettingsModal();
+            switchSettingsTab("system");
+            updateUI();
+        }
+
+        function addAdminGmail() {
+            const gmail = document.getElementById("new-admin-gmail").value.trim().toLowerCase();
+            if (!gmail) return alert("Gmail লিখো!");
+            if (!adminGmails.includes(gmail)) {
+                adminGmails.push(gmail);
+                saveAll();
+                document.getElementById("new-admin-gmail").value = "";
+                document.getElementById("admin-gmail-list").textContent = "অনুমোদিত অ্যাডমিন: " + adminGmails.join(", ");
+            }
+        }
+
+        function exportBackup() {
+            const backupData = { users, routineData, notices, facultyList, resources, books, softwareProjects, mediaList, complaints, siteConfig, adminGmails };
+            const blob = new Blob([JSON.stringify(backupData, null, 2)], { type: "application/json" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "CST_Portal_Backup.json";
+            a.click();
+        }
+
+        function importBackup(input) {
+            const file = input.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+                try {
+                    const data = JSON.parse(reader.result);
+                    if (data.users) users = data.users;
+                    if (data.routineData) routineData = data.routineData;
+                    if (data.notices) notices = data.notices;
+                    if (data.facultyList) facultyList = data.facultyList;
+                    if (data.resources) resources = data.resources;
+                    if (data.books) books = data.books;
+                    if (data.softwareProjects) softwareProjects = data.softwareProjects;
+                    if (data.mediaList) mediaList = data.mediaList;
+                    if (data.complaints) complaints = data.complaints;
+                    if (data.siteConfig) siteConfig = data.siteConfig;
+                    if (data.adminGmails) adminGmails = data.adminGmails;
+                    saveAll();
+                    updateUI();
+                    alert("ব্যাকআপ সফলভাবে রিস্টোর হয়েছে!");
+                } catch (e) {
+                    alert("সঠিক JSON ব্যাকআপ ফাইল সিলেক্ট করো!");
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        function logout() {
+            currentSession = null;
+            saveAll();
+            updateUI();
+        }
+
+        // Content Add Functions
+        function addRoutine() {
+            const day = document.getElementById("r-day").value;
+            const time = document.getElementById("r-time").value.trim();
+            const duration = parseInt(document.getElementById("r-duration").value) || 0;
+            const subject = document.getElementById("r-sub").value.trim();
+            const room = document.getElementById("r-room").value.trim();
+            if (!time || !subject || !room || duration <= 0) return alert("সবগুলো তথ্য ও মিনিট সঠিকভাবে দাও!");
+            routineData.push({ day, time, duration, subject, room });
+            saveAll();
+            ["r-time", "r-duration", "r-sub", "r-room"].forEach(id => document.getElementById(id).value = "");
+            updateUI();
+        }
+
+        function addNotice() {
+            const title = document.getElementById("n-title").value.trim();
+            const desc = document.getElementById("n-desc").value.trim();
+            if (!title || !desc) return alert("নোটিশের শিরোনাম ও বিস্তারিত দাও!");
+            notices.unshift({ date: new Date().toLocaleDateString("bn-BD"), title, desc });
+            saveAll();
+            document.getElementById("n-title").value = "";
+            document.getElementById("n-desc").value = "";
+            updateUI();
+        }
+
+        function addFaculty() {
+            const name = document.getElementById("fac-name").value.trim();
+            const role = document.getElementById("fac-role").value.trim();
+            const spec = document.getElementById("fac-spec").value.trim();
+            const phone = document.getElementById("fac-phone").value.trim();
+            if (!name || !role) return alert("শিক্ষকের নাম ও পদবি দাও!");
+            facultyList.push({ name, role, spec: spec || "CST Department", phone: phone || "N/A" });
+            saveAll();
+            ["fac-name", "fac-role", "fac-spec", "fac-phone"].forEach(id => document.getElementById(id).value = "");
+            updateUI();
+        }
+
+        function addResource() {
+            const cat = document.getElementById("res-cat").value;
+            const sub = document.getElementById("res-sub").value.trim() || "General";
+            const title = document.getElementById("res-title").value.trim();
+            const url = document.getElementById("res-url").value.trim();
+            const fileInput = document.getElementById("res-file");
+            if (!title) return alert("ফাইলের নাম দাও!");
+            readFileAsBase64(fileInput, (fileData, fileName) => {
+                if (!fileData && !url) return alert("ফাইল সিলেক্ট করো অথবা লিংক দাও!");
+                resources.unshift({ cat, sub, title, fileData, fileName: fileName || title, url });
+                saveAll();
+                ["res-sub", "res-title", "res-url"].forEach(id => document.getElementById(id).value = "");
+                fileInput.value = "";
+                updateUI();
+            });
+        }
+
+        function addBook() {
+            const sem = document.getElementById("book-sem").value;
+            const name = document.getElementById("book-name").value.trim();
+            const url = document.getElementById("book-url").value.trim();
+            const fileInput = document.getElementById("book-file");
+            if (!name) return alert("বইয়ের নাম দাও!");
+            readFileAsBase64(fileInput, (fileData, fileName) => {
+                if (!fileData && !url) return alert("বইয়ের ফাইল দাও অথবা PDF লিংক দাও!");
+                books.unshift({ sem, name, fileData, fileName: fileName || name + ".pdf", url });
+                saveAll();
+                document.getElementById("book-name").value = "";
+                document.getElementById("book-url").value = "";
+                fileInput.value = "";
+                updateUI();
+            });
+        }
+
+        function addSoftwareOrProject() {
+            const type = document.getElementById("sp-type").value;
+            const title = document.getElementById("sp-title").value.trim();
+            const author = document.getElementById("sp-author").value.trim();
+            const link = document.getElementById("sp-link").value.trim();
+            if (!title || !link) return alert("নাম এবং লিংক দাও!");
+            softwareProjects.unshift({ type, title, author: author || "CST Hub", link });
+            saveAll();
+            ["sp-title", "sp-author", "sp-link"].forEach(id => document.getElementById(id).value = "");
+            updateUI();
+        }
+
+        function addMedia() {
+            const type = document.getElementById("media-type").value;
+            const title = document.getElementById("media-title").value.trim();
+            const url = document.getElementById("media-url").value.trim();
+            const fileInput = document.getElementById("media-file");
+            if (!title) return alert("ক্যাপশন লিখো!");
+            readFileAsBase64(fileInput, (fileData, fileName) => {
+                if (!fileData && !url) return alert("ফটো/ভিডিও ফাইল দাও অথবা লিংক দাও!");
+                mediaList.unshift({ type, title, fileData, fileName: fileName || "media_file", url });
+                saveAll();
+                document.getElementById("media-title").value = "";
+                document.getElementById("media-url").value = "";
+                fileInput.value = "";
+                updateUI();
+            });
+        }
+
+        function saveContactsAndLinks() {
+            const hName = document.getElementById("cfg-head-name").value.trim();
+            const hPhone = document.getElementById("cfg-head-phone").value.trim();
+            const cName = document.getElementById("cfg-cr-name").value.trim();
+            const cPhone = document.getElementById("cfg-cr-phone").value.trim();
+            const fb = document.getElementById("cfg-fb").value.trim();
+            const wa = document.getElementById("cfg-wa").value.trim();
+            if (hName) siteConfig.headName = hName;
+            if (hPhone) siteConfig.headPhone = hPhone;
+            if (cName) siteConfig.crName = cName;
+            if (cPhone) siteConfig.crPhone = cPhone;
+            if (fb) siteConfig.fbLink = fb;
+            if (wa) siteConfig.waLink = wa;
+            saveAll();
+            updateUI();
+            alert("যোগাযোগ ও গ্রুপ লিংক আপডেট হয়েছে!");
+        }
+
+        function submitComplaint() {
+            const sender = document.getElementById("comp-sender").value.trim() || (currentSession ? currentSession.name : "নাম প্রকাশে অনিচ্ছুক");
+            const text = document.getElementById("comp-text").value.trim();
+            if (!text) return alert("অভিযোগ বক্সে কিছু লিখো!");
+            complaints.unshift({ date: new Date().toLocaleDateString("bn-BD"), sender, text });
+            saveAll();
+            document.getElementById("comp-text").value = "";
+            updateUI();
+            alert("তোমার অভিযোগ/মতামত সফলভাবে জমা হয়েছে!");
+        }
+
+        function deleteItem(type, idx) {
+            if (!confirm("নিশ্চিতভাবে ডিলিট করতে চাও?")) return;
+            if (type === "routine") routineData.splice(idx, 1);
+            if (type === "notice") notices.splice(idx, 1);
+            if (type === "faculty") facultyList.splice(idx, 1);
+            if (type === "resource") resources.splice(idx, 1);
+            if (type === "book") books.splice(idx, 1);
+            if (type === "sp") softwareProjects.splice(idx, 1);
+            if (type === "media") mediaList.splice(idx, 1);
+            if (type === "user") users.splice(idx, 1);
+            if (type === "complaint") complaints.splice(idx, 1);
+            saveAll();
+            updateUI();
+        }
+
+        // BTEB GPA Calculator Logic
+        function marksToPoint(m) {
+            if (m >= 80) return 4.00;
+            if (m >= 75) return 3.75;
+            if (m >= 70) return 3.50;
+            if (m >= 65) return 3.25;
+            if (m >= 60) return 3.00;
+            if (m >= 55) return 2.75;
+            if (m >= 50) return 2.50;
+            if (m >= 45) return 2.25;
+            if (m >= 40) return 2.00;
+            return 0.00;
+        }
+
+        function calculateBTEBGPA() {
+            const marks = ["m-sub1", "m-sub2", "m-sub3", "m-sub4"]
+                .map(id => parseFloat(document.getElementById(id).value))
+                .filter(v => !isNaN(v));
+
+            if (marks.length === 0) return alert("কমপক্ষে ১টি বিষয়ের নম্বর দাও!");
+            const points = marks.map(marksToPoint);
+            if (points.includes(0.00)) {
+                document.getElementById("gpa-result").textContent = "ফলাফল: Referred (F Grade রয়েছে)";
+                return;
+            }
+            const avg = (points.reduce((a, b) => a + b, 0) / points.length).toFixed(2);
+            document.getElementById("gpa-result").textContent = `সম্ভাব্য GPA: ${avg} (4.00 স্কেলে)`;
+        }
+
+        // Interactive CST Quiz Logic
+        const quizBank = [
+            { q: "১. C Programming-এ প্রতিটি স্টেটমেন্টের শেষে কোন চিহ্ন বসে?", opts: [": (Colon)", "; (Semicolon)", "# (Hash)", "@ (At)"], ans: 1 },
+            { q: "২. CPU-এর পূর্ণরূপ কী?", opts: ["Central Process Unit", "Central Processing Unit", "Computer Personal Unit", "Control Processing Unit"], ans: 1 },
+            { q: "৩. Python-এ আউটপুট দেখানোর ফাংশন কোনটি?", opts: ["echo()", "printf()", "print()", "cout<<"], ans: 2 },
+            { q: "৪. ১ বাইট (Byte) সমান কত বিট (Bit)?", opts: ["4 bits", "8 bits", "16 bits", "32 bits"], ans: 1 }
+        ];
+        let quizIdx = 0;
+
+        function loadQuiz() {
+            const item = quizBank[quizIdx];
+            document.getElementById("quiz-question").textContent = item.q;
+            document.getElementById("quiz-feedback").textContent = "";
+            const optBox = document.getElementById("quiz-options");
+            optBox.innerHTML = "";
+            item.opts.forEach((opt, i) => {
+                optBox.innerHTML += `<button class="quiz-opt" onclick="checkQuiz(${i})">${opt}</button>`;
+            });
+        }
+
+        function checkQuiz(selected) {
+            const correct = quizBank[quizIdx].ans;
+            const fb = document.getElementById("quiz-feedback");
+            if (selected === correct) {
+                fb.style.color = "var(--success)";
+                fb.textContent = "✅ সঠিক উত্তর!";
+            } else {
+                fb.style.color = "var(--danger)";
+                fb.textContent = "❌ ভুল উত্তর! সঠিক উত্তর: " + quizBank[quizIdx].opts[correct];
+            }
+        }
+
+        function nextQuiz() {
+            quizIdx = (quizIdx + 1) % quizBank.length;
+            loadQuiz();
+        }
+
+        // Render Functions
+        function renderSocialAndContacts() {
+            document.getElementById("hero-title").textContent = siteConfig.siteTitle;
+            document.getElementById("hero-subtitle").textContent = siteConfig.siteSub;
+
+            document.getElementById("social-links-container").innerHTML = `
+        <a href="${siteConfig.fbLink}" target="_blank" class="social-btn fb-btn">📘 Facebook Group</a>
+        <a href="${siteConfig.waLink}" target="_blank" class="social-btn wa-btn">💬 WhatsApp Group</a>
+      `;
+
+            document.getElementById("contact-info-card").innerHTML = `
+        <div>
+          <span class="tag gold">Key Contacts</span>
+          <h3 style="margin: 10px 0 4px;">👨‍🏫 ${siteConfig.headName}</h3>
+          <p style="color:var(--accent); font-weight:700; margin-bottom:12px;">📞 ${siteConfig.headPhone}</p>
+          <hr style="border-color:var(--border); margin-bottom:12px;" />
+          <h3 style="margin-bottom:4px;">🎓 ${siteConfig.crName}</h3>
+          <p style="color:var(--success); font-weight:700;">📞 ${siteConfig.crPhone}</p>
+        </div>
+      `;
+        }
+
+        function renderFaculty() {
+            const isAdmin = currentSession && currentSession.role === "admin";
+            const el = document.getElementById("faculty-list");
+            el.innerHTML = "";
+            facultyList.forEach((f, idx) => {
+                el.innerHTML += `
+          <div class="card">
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span class="tag">${f.role}</span>
+                ${isAdmin ? `<button class="btn-danger" onclick="deleteItem('faculty', ${idx})">ডিলিট</button>` : ""}
+              </div>
+              <h3 style="margin:8px 0 4px;">${f.name}</h3>
+              <p style="color:var(--muted); font-size:0.88rem;">বিষয়: ${f.spec}</p>
+              <p style="color:var(--gold); font-weight:600; font-size:0.88rem; margin-top:6px;">📞 ${f.phone}</p>
+            </div>
+          </div>
+        `;
+            });
+        }
+
+        function renderRoutine(searchQ = "") {
+            const filter = document.getElementById("day-filter").value;
+            const tbody = document.getElementById("routine-body");
+            const isAdmin = currentSession && currentSession.role === "admin";
+            document.getElementById("admin-routine-th").style.display = isAdmin ? "table-cell" : "none";
+
+            tbody.innerHTML = "";
+            let totalMinutes = 0;
+
+            routineData.forEach((r, idx) => {
+                if (filter !== "all" && r.day !== filter) return;
+                if (searchQ && !r.subject.toLowerCase().includes(searchQ) && !r.day.includes(searchQ)) return;
+                totalMinutes += Number(r.duration || 0);
+                tbody.innerHTML += `
+          <tr>
+            <td>${r.day}</td>
+            <td>${r.time}</td>
+            <td><span class="tag">${r.duration} মিনিট</span></td>
+            <td><strong>${r.subject}</strong></td>
+            <td>${r.room}</td>
+            ${isAdmin ? `<td><button class="btn-danger" onclick="deleteItem('routine', ${idx})">ডিলিট</button></td>` : ""}
+          </tr>
+        `;
+            });
+
+            const hrs = Math.floor(totalMinutes / 60);
+            const mins = totalMinutes % 60;
+            document.getElementById("selected-day-label").textContent =
+                filter === "all" ? "সপ্তাহের সব মিলিয়ে মোট ক্লাস সময়:" : `${filter}-এর মোট ক্লাস সময়কাল:`;
+            document.getElementById("total-duration-display").textContent = `${hrs} ঘণ্টা ${mins} মিনিট (${totalMinutes} মিনিট)`;
+        }
+
+        function renderNotices(searchQ = "") {
+            const isAdmin = currentSession && currentSession.role === "admin";
+            const el = document.getElementById("notice-list");
+            el.innerHTML = "";
+            notices.forEach((n, idx) => {
+                if (searchQ && !n.title.toLowerCase().includes(searchQ) && !n.desc.toLowerCase().includes(searchQ)) return;
+                el.innerHTML += `
+          <div class="card">
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span class="tag gold">${n.date}</span>
+                ${isAdmin ? `<button class="btn-danger" onclick="deleteItem('notice', ${idx})">ডিলিট</button>` : ""}
+              </div>
+              <h3 style="margin:8px 0 4px;">${n.title}</h3>
+              <p style="color:var(--muted); font-size:0.9rem;">${n.desc}</p>
+            </div>
+          </div>
+        `;
+            });
+        }
+
+        function getDownloadHTML(item, label) {
+            if (item.fileData) {
+                return `<a href="${item.fileData}" download="${item.fileName}" class="btn-accent" style="text-align:center; text-decoration:none; display:block; margin-top:8px;">⬇️ Download (${item.fileName})</a>`;
+            }
+            return `<a href="${item.url}" target="_blank" class="btn-outline" style="text-align:center; text-decoration:none; display:block; margin-top:8px;">🔗 ${label}</a>`;
+        }
+
+        function renderResources(searchQ = "") {
+            const isAdmin = currentSession && currentSession.role === "admin";
+            const progFilter = document.getElementById("prog-filter").value;
+            const progEl = document.getElementById("programming-list");
+            const offEl = document.getElementById("office-list");
+            progEl.innerHTML = "";
+            offEl.innerHTML = "";
+
+            resources.forEach((item, idx) => {
+                if (searchQ && !item.title.toLowerCase().includes(searchQ) && !item.sub.toLowerCase().includes(searchQ)) return;
+                const cardHTML = `
+          <div class="card">
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span class="tag">${item.sub}</span>
+                ${isAdmin ? `<button class="btn-danger" onclick="deleteItem('resource', ${idx})">ডিলিট</button>` : ""}
+              </div>
+              <h3 style="margin:8px 0;">${item.title}</h3>
+            </div>
+            ${getDownloadHTML(item, "ফাইল দেখো / ডাউনলোড")}
+          </div>
+        `;
+                if (item.cat === "programming") {
+                    if (progFilter === "all" || item.sub.toLowerCase().includes(progFilter.toLowerCase())) {
+                        progEl.innerHTML += cardHTML;
+                    }
+                } else {
+                    offEl.innerHTML += cardHTML;
+                }
+            });
+        }
+
+        function renderBooks(searchQ = "") {
+            const isAdmin = currentSession && currentSession.role === "admin";
+            const semFilter = document.getElementById("sem-filter").value;
+            const el = document.getElementById("books-list");
+            el.innerHTML = "";
+
+            books.forEach((b, idx) => {
+                if (semFilter !== "all" && b.sem !== semFilter) return;
+                if (searchQ && !b.name.toLowerCase().includes(searchQ)) return;
+                el.innerHTML += `
+          <div class="card">
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span class="tag green">${b.sem}</span>
+                ${isAdmin ? `<button class="btn-danger" onclick="deleteItem('book', ${idx})">ডিলিট</button>` : ""}
+              </div>
+              <h3 style="margin:8px 0;">${b.name}</h3>
+            </div>
+            ${getDownloadHTML(b, "বই ডাউনলোড করো")}
+          </div>
+        `;
+            });
+        }
+
+        function renderSoftwareAndProjects() {
+            const isAdmin = currentSession && currentSession.role === "admin";
+            const softEl = document.getElementById("software-list");
+            const projEl = document.getElementById("projects-list");
+            softEl.innerHTML = "";
+            projEl.innerHTML = "";
+
+            softwareProjects.forEach((sp, idx) => {
+                const html = `
+          <div class="card">
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span class="tag ${sp.type === 'project' ? 'gold' : ''}">${sp.author}</span>
+                ${isAdmin ? `<button class="btn-danger" onclick="deleteItem('sp', ${idx})">ডিলিট</button>` : ""}
+              </div>
+              <h3 style="margin:8px 0;">${sp.title}</h3>
+            </div>
+            <a href="${sp.link}" target="_blank" class="btn-outline" style="text-align:center; text-decoration:none; display:block;">
+              ${sp.type === 'software' ? '⬇️ সফটওয়্যার ডাউনলোড' : '🔗 প্রজেক্ট দেখো'}
+            </a>
+          </div>
+        `;
+                if (sp.type === "software") softEl.innerHTML += html;
+                else projEl.innerHTML += html;
+            });
+        }
+
+        function renderMedia() {
+            const isAdmin = currentSession && currentSession.role === "admin";
+            const el = document.getElementById("media-list");
+            el.innerHTML = "";
+
+            mediaList.forEach((m, idx) => {
+                const src = m.fileData || m.url;
+                const preview = m.type === "video"
+                    ? `<video src="${src}" controls class="media-thumb"></video>`
+                    : `<img src="${src}" alt="${m.title}" class="media-thumb" />`;
+
+                el.innerHTML += `
+          <div class="card">
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span class="tag gold">${m.type.toUpperCase()}</span>
+                ${isAdmin ? `<button class="btn-danger" onclick="deleteItem('media', ${idx})">ডিলিট</button>` : ""}
+              </div>
+              <h3 style="margin:6px 0;">${m.title}</h3>
+              ${preview}
+            </div>
+            ${getDownloadHTML(m, "মিডিয়া ডাউনলোড")}
+          </div>
+        `;
+            });
+        }
+
+        function renderAdminTables() {
+            const isAdmin = currentSession && currentSession.role === "admin";
+            document.getElementById("admin-panel").style.display = isAdmin ? "block" : "none";
+            if (!isAdmin) return;
+
+            document.getElementById("stat-users").textContent = users.length;
+            document.getElementById("stat-logins").textContent = users.reduce((s, u) => s + (u.loginCount || 1), 0);
+            document.getElementById("stat-routine").textContent = routineData.length;
+            document.getElementById("stat-projects").textContent = softwareProjects.filter(x => x.type === "project").length;
+            document.getElementById("stat-complaints").textContent = complaints.length;
+
+            const uTable = document.getElementById("admin-users-table");
+            uTable.innerHTML = users.length ? "" : `<tr><td colspan="6" style="text-align:center;color:var(--muted);">কোনো ইউজার নেই</td></tr>`;
+            users.forEach((u, idx) => {
+                uTable.innerHTML += `
+          <tr>
+            <td><strong>${u.name}</strong></td>
+            <td>${u.gmail}</td>
+            <td>${u.phone}</td>
+            <td style="color:var(--gold); font-family:monospace;">${u.pass}</td>
+            <td>${u.lastLogin} (${u.loginCount} বার)</td>
+            <td><button class="btn-danger" onclick="deleteItem('user', ${idx})">ডিলিট</button></td>
+          </tr>
+        `;
+            });
+
+            const cTable = document.getElementById("admin-complaints-table");
+            cTable.innerHTML = complaints.length ? "" : `<tr><td colspan="4" style="text-align:center;color:var(--muted);">কোনো অভিযোগ জমা পড়েনি</td></tr>`;
+            complaints.forEach((c, idx) => {
+                cTable.innerHTML += `
+          <tr>
+            <td>${c.date}</td>
+            <td><strong>${c.sender}</strong></td>
+            <td>${c.text}</td>
+            <td><button class="btn-danger" onclick="deleteItem('complaint', ${idx})">ডিলিট</button></td>
+          </tr>
+        `;
+            });
+        }
+
+        function updateUI() {
+            document.documentElement.style.setProperty("--accent", siteConfig.accentColor || "#00d2ff");
+            document.documentElement.style.setProperty("--base-font", siteConfig.fontSize || "16px");
+            document.getElementById("font-size-select").value = siteConfig.fontSize || "16px";
+
+            const isAdmin = currentSession && currentSession.role === "admin";
+            document.getElementById("maintenance-screen").style.display = (siteConfig.maintenance && !isAdmin) ? "flex" : "none";
+
+            const authBtn = document.getElementById("auth-btn");
+            const logoutBtn = document.getElementById("logout-btn");
+            const badge = document.getElementById("user-badge");
+
+            if (currentSession) {
+                authBtn.style.display = "none";
+                logoutBtn.style.display = "inline-block";
+                badge.textContent = isAdmin ? `🛡️ Admin (${currentSession.gmail})` : `👤 ${currentSession.name}`;
+            } else {
+                authBtn.style.display = "inline-block";
+                logoutBtn.style.display = "none";
+                badge.textContent = "";
+            }
+
+            renderSocialAndContacts();
+            renderAdminTables();
+            renderNotices();
+            renderRoutine();
+            renderFaculty();
+            renderResources();
+            renderBooks();
+            renderSoftwareAndProjects();
+            renderMedia();
+        }
+
+        loadQuiz();
+        updateUI();
+    </script>
+</body>
+
+</html>
